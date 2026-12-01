@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شجرة الاحتمالات · Arbre de probabilités</title>
+<script>try{var t=localStorage.getItem("cap-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+
+
+<script>try{var f=JSON.parse(localStorage.getItem("cap-fx")||"{}"),d=document.documentElement;["grid","glass","motion"].forEach(function(k){if(f[k]===false)d.setAttribute("data-fx-"+k,"off")})}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500&family=Aref+Ruqaa+Ink:wght@700&family=Funnel+Display:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*@@STYLES@@*/
+</style>
+</head>
+<body>
+<canvas id="ascii-canvas" aria-hidden="true"></canvas>
+<header class="nav"><div class="nav-in"><div class="brand"><img class="av" src="@@AVATAR@@" alt="صورة القناة" width="44" height="44"><div class="bn"><b>شجرة الاحتمالات</b><span>Arbre de probabilités</span></div></div>
+<span class="nav-act"><a href="#guide" id="guide-toggle" class="gdb" aria-label="دليل الكتابة · Guide"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><svg class="ib" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>دليل الكتابة · Guide</span></a><button type="button" id="settings-toggle" class="ic" aria-label="الإعدادات"><svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ib" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" id="theme-toggle" class="ic" aria-label="تبديل الوضع الفاتح والداكن"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></span></div></header>
+<div class="spw"><div class="hero spage" id="settings-heading" hidden><h1 id="settings-title">الإعدادات<small dir="ltr" lang="fr">Réglages</small></h1><p class="sub">خصّص الموقع على مقاس جهازك. أوقف ما يثقله، وستبقى اختياراتك محفوظة على هذا الجهاز.</p><p class="sub fr" dir="ltr" lang="fr">Personnalise le site selon ton appareil. Désactive ce qui l’alourdit : tes choix restent enregistrés sur cet appareil.</p></div>
+<div class="fx-panel" id="settings-panel" aria-labelledby="settings-title" hidden><div class="glass-bg"></div><div class="fx-rows" id="settings-rows"></div></div>
+<p class="fx-foot" id="settings-note" hidden></p></div>
+<main id="app"><div class="spage hh"><h1>حاسبة شجرة الاحتمالات<small dir="ltr" lang="fr">Calculatrice d’arbre de probabilités</small></h1><p class="sub">أداة بسيطة لحل مسائل الاحتمالات: اكتب نص المسألة أو أدخل الكيس والسحب، فتُبنى الشجرة ويُحسب احتمال كل حادثة بالكسور.</p><p class="sub fr" dir="ltr" lang="fr">Écris l’énoncé ou décris le sac et les tirages : l’arbre se construit et chaque événement est calculé en fractions.</p></div>
+
+
+<section id="ai-section">
+ <h2>مسألة بالنص <small>· Énoncé</small></h2>
+ <p class="ai-s">اكتب المسألة بالعربية أو الفرنسية، فتُبنى الشجرة وتُحسب الحوادث.<span class="fr" dir="ltr" lang="fr">Écris l’énoncé, l’arbre se construit tout seul.</span></p>
+ <div class="ai-box">
+  <textarea id="problem-input" rows="3" aria-label="نص المسألة · Énoncé" placeholder="كيس فيه 8 كريات: 5 حمراء و2 خضراء وصفراء واحدة… / Un sac contient…"></textarea>
+  <div class="ai-bar">
+   <button type="button" id="ai-clear" class="ai-x" aria-label="مسح · Effacer" title="مسح · Effacer" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+   <span class="ai-hint" id="ai-hint">Ctrl + ↵</span>
+   <button type="button" id="ai-fill" title="يملأ الكيس والسحب فقط دون حساب الحوادث · Remplit le sac et les tirages seulement">املأ فقط · Remplir</button>
+   <button type="button" id="ai-solve" class="pri ai-go">حلّ · Résoudre</button>
+  </div>
+ </div>
+ <div class="ai-ex"><span>جرّب · Essaie</span><button type="button" data-ex="0">بدون إرجاع</button><button type="button" data-ex="1">Avec remise</button><button type="button" data-ex="2">في آن واحد</button></div>
+ <div id="ai-conversation" aria-live="polite"></div>
+</section>
+
+<section>
+ <h2>1 الكيس <small>· Le sac</small></h2>
+ <div id="bag"></div>
+ <div class="row"><button id="add-color">+ لون · Couleur</button><button id="suggest-symbols">رموز · Symboles</button><span id="bag-total" class="mu"></span></div>
+</section>
+
+<section>
+ <h2>2 السحب <small>· Les tirages</small></h2>
+ <div class="row"><span class="mu">n =</span><button id="remove-last-stage">−</button><b id="stage-count">3</b><button id="repeat-stage">+</button></div>
+ <div class="row" id="presets"></div>
+ <div id="stages-list"></div>
+ <button id="add-stage">+ مرحلة · Étape</button>
+</section>
+
+<section>
+ <h2>3 الشجرة <small>· L’arbre</small></h2>
+ <div class="row"><button id="reduce-toggle">2/8 ⇄ 1/4</button><button id="zoom-out">−</button><button id="zoom-in">+</button><button id="export-png">PNG ⬇</button><button id="export-svg">SVG ⬇</button><span class="mu" id="leaf-count"></span></div>
+ <div id="tree-viewport"></div>
+ <div id="explanation" class="mu">اضغط على كسر لفهمه · Touchez une fraction</div>
+</section>
+
+<section>
+ <h2>4 الحوادث <small>· Événements</small></h2>
+ <div id="events-list"></div>
+ <button id="add-event">+ حادثة · Événement</button>
+ <div id="operations"></div>
+ <details class="all-cases"><summary>جميع الحالات · Tous les cas</summary><div id="all-cases" class="scroll-x"></div></details>
+</section>
+</main>
+
+<main id="guide" hidden>
+<div class="spage gh"><h1>كيف تكتب المسألة<small dir="ltr" lang="fr">Écrire l’énoncé</small></h1><p class="sub">اكتب الكيس، ثم السحب، ثم الحوادث، كل واحدة في سطر مستقل. المحلل يفهم العربية والفرنسية معًا.</p><p class="sub fr" dir="ltr" lang="fr">Écris le sac, puis les tirages, puis les événements : l’analyseur comprend l’arabe et le français.</p></div>
+
+<section>
+ <h2>القالب: ثلاثة أسطر</h2>
+ <p>اكتب الكيس، ثم السحب، ثم الحوادث، كل واحدة في سطر أو جملة منفصلة. المحلل يفهم العربية والفرنسية معًا، ويسألك فقط عندما ينقص شيء يغيّر النتيجة.</p>
+ <pre class="ex">كيس فيه 5 حمراء و2 خضراء وكرية صفراء
+نسحب 3 كرات على التوالي بدون إرجاع
+A: كرتان حمراوان على الأقل
+B: من نفس اللون</pre>
+ <button data-ex="0">استعمل هذا المثال · Utiliser</button>
+</section>
+
+<section>
+ <h2>1 الكيس</h2>
+ <ul>
+  <li>اذكر العدد قبل اللون: «5 حمراء»، «كرية صفراء واحدة»، «3 boules vertes».</li>
+  <li>الباقي: «10 كريات منها 5 حمراء و2 خضراء والباقي صفراء».</li>
+  <li>الألوان المدعومة: أحمر، أخضر، أصفر، أزرق، أسود، أبيض، برتقالي، وردي (Rouge, Vert, Jaune, Bleu, Noir, Blanc, Orange, Rose).</li>
+  <li>إذا ذكرت المجموع («8 كريات») يجب أن يساوي مجموع الألوان، وإلا سيرفض ويخبرك.</li>
+ </ul>
+</section>
+
+<section>
+ <h2>2 السحب</h2>
+ <table class="gt">
+  <tr><td>بإرجاع</td><td>«بإرجاع»، «مع إرجاع»، avec remise</td></tr>
+  <tr><td>بدون إرجاع</td><td>«بدون إرجاع»، «دون إرجاع»، sans remise</td></tr>
+  <tr><td>في آن واحد</td><td>«في آن واحد»، «معًا»، «دفعة واحدة»، simultanément (من 2 إلى 4 كرات)</td></tr>
+  <tr><td>العدد</td><td>«نسحب 3 كرات»، «كريتين»، «trois boules»</td></tr>
+  <tr><td>عدة مراحل</td><td>افصل بـ«ثم»: «كريتين في آن واحد ثم كرية بدون إرجاع» (حتى 6 سحبات)</td></tr>
+ </table>
+ <p>إذا لم تذكر العدد أو النوع سيسألك بأزرار. وإذا كتبت «على التوالي في آن واحد» معًا فسيعتمد «في آن واحد».</p>
+</section>
+
+<section>
+ <h2>3 الحوادث</h2>
+ <p>ابدأ كل حادثة بحرف: «A:» أو «B)» في سطر مستقل. الأعداد تخص مجموع كل الكرات المسحوبة من كل المراحل.</p>
+ <table class="gt">
+  <tr><td>على الأقل كرية حمراء</td><td><code>R&gt;=1</code></td></tr>
+  <tr><td>على الأكثر كرية صفراء</td><td><code>J&lt;=1</code></td></tr>
+  <tr><td>كرتان حمراوان بالضبط (أو «فقط»)</td><td><code>R=2</code></td></tr>
+  <tr><td>أكثر من كرية حمراء / أقل من 2 خضراء</td><td><code>R&gt;1</code> · <code>V&lt;2</code></td></tr>
+  <tr><td>لا واحدة حمراء / بدون حمراء / ni rouge</td><td><code>R=0</code></td></tr>
+  <tr><td>كلها حمراء</td><td><code>R=كل المسحوب</code></td></tr>
+  <tr><td>من نفس اللون / même couleur</td><td><code>same</code></td></tr>
+  <tr><td>مختلفة اللون / couleurs différentes</td><td><code>diff</code></td></tr>
+  <tr><td>ليست من نفس اللون</td><td><code>mixed</code></td></tr>
+  <tr><td>الأولى حمراء والثانية خضراء</td><td><code>seq:R,V</code></td></tr>
+  <tr><td>حمراء ثم خضراء</td><td><code>seq:R,V</code></td></tr>
+  <tr><td>حمراء أو خضراء · حمراء و خضراء</td><td><code>ou</code> · <code>et</code></td></tr>
+ </table>
+ <p>«كرية حمراء» وحدها في سحب متعدد تحتمل «على الأقل» و«بالضبط»، فسيسألك. اكتب الكلمة لتتفادى السؤال. ويمكنك أيضًا كتابة الشرط مباشرة مثل <code>R&gt;=2 et V=1</code> في خانة «افهم» داخل الحادثة.</p>
+</section>
+
+<section>
+ <h2>أمثلة جاهزة</h2>
+ <pre class="ex">Un sac contient 4 boules rouges, 3 vertes et 1 jaune.
+On tire 2 boules avec remise.
+A : au moins une boule rouge
+B : deux boules de même couleur</pre>
+ <button data-ex="1">استعمل المثال الفرنسي · Utiliser</button>
+ <pre class="ex ex--spaced">كيس فيه 2 حمراء و3 خضراء و2 صفراء وكرية سوداء
+نسحب كريتين في آن واحد ثم كريتين بدون إرجاع
+A: على الأقل كرية حمراء
+B: على الأقل كريتين خضراء
+C: على الأكثر كرية صفراء
+D: مختلفة اللون</pre>
+ <button data-ex="2">استعمل مثال المراحل · Utiliser</button>
+</section>
+
+<section>
+ <h2>ما لا يفهمه بعد</h2>
+ <ul>
+  <li>الكريات المرقمة (مثل «مجموعهما أكبر من 6»).</li>
+  <li>اختيار صندوق ثم السحب منه، والمتغير العشوائي X.</li>
+  <li>ألوان خارج القائمة (مثل بنفسجي)، وشرط «كل زوج من نفس اللون» لكل مرحلة على حدة.</li>
+ </ul>
+</section>
+</main>
+
+<footer class="sf" id="site-footer"><div class="sf-in">
+<div class="sf-meta">
+<p class="sf-hl">أداة مجانية ومفتوحة المصدر لتلاميذ الثانية ثانوي، صُنعت وصُمّمت بواسطة <b><bdi>Farah Mohamed Amine</bdi></b>.</p>
+<p class="sf-ask">أعجبتك؟ ضع نجمة على GitHub وادعم استمرار تطويرها.</p>
+<p class="sf-rt">© <span id="footer-year">2026</span> · جميع حقوق النشر والحفظ والطباعة محفوظة لقناة تلغرام <a href="https://t.me/STUDY_2AS_Math_Scientifique" target="_blank" rel="noopener noreferrer">ثانية ثانوي | شعبة رياضيات ، شعبة علوم طبيعية 📚✨</a></p>
+<p class="fr" lang="fr">Outil gratuit et open source, conçu et réalisé par Farah Mohamed Amine. Droits de publication, de sauvegarde et d’impression réservés à la chaîne Telegram.</p>
+</div>
+<nav class="sf-nav" aria-label="روابط">
+<a class="sf-l sf-gl" data-r="14" href="https://github.com/bxlt3-m/probability-tree-calculator" target="_blank" rel="noopener noreferrer"><svg class="sf-gh" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span><span class="sf-tag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.75 5.57 6.15.9-4.45 4.34 1.05 6.12L12 16.84 6.5 19.73l1.05-6.12L3.1 9.27l6.15-.9z"/></svg>ضع نجمة</span></a>
+<a class="sf-l sf-gl sf-gl--secondary" data-r="14" href="https://t.me/STUDY_2AS_Math_Scientifique" target="_blank" rel="noopener noreferrer"><svg class="sf-tg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>تلغرام</a>
+</nav>
+</div></footer>
+<script>
+/*@@SCRIPT@@*/
+</script>
+</body>
+</html>

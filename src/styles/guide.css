@@ -1,0 +1,138 @@
+/* Writing-guide page. */
+
+#guide {
+  display: block;
+  max-width: 720px;
+}
+#guide[hidden],
+#app[hidden] {
+  display: none;
+}
+#guide h2 {
+  margin-top: 4px;
+}
+#guide section p {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+.gt {
+  width: 100%;
+  direction: rtl;
+  font-size: 14px;
+}
+.gt td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--ln);
+  vertical-align: top;
+  text-align: start;
+}
+.gt td:last-child {
+  white-space: nowrap;
+}
+.gt td,
+.gt td:last-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+pre.ex {
+  white-space: pre-wrap;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 14px;
+  margin: 8px 0 12px;
+  overflow-x: auto;
+}
+@media (min-width: 1000px) {
+  #guide:not([hidden]) {
+    display: block;
+    max-width: 760px;
+  }
+  #guide > section:nth-of-type(4) {
+    position: static;
+  }
+}
+#guide > section {
+  text-align: center;
+}
+#guide > section h2 {
+  text-align: center;
+}
+#guide pre.ex {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  text-align: center;
+  white-space: pre-wrap;
+}
+#guide > section > button {
+  display: flex;
+  margin: 12px auto 0;
+}
+#guide ul {
+  margin: 0;
+  padding-inline-start: 20px;
+  font-size: 15px;
+  list-style: none;
+  padding: 0;
+}
+#guide li {
+  margin-bottom: 4px;
+  padding: 8px 0;
+  margin: 0;
+}
+#guide li + li {
+  border-top: 1px solid color-mix(in srgb, var(--ln) 55%, transparent);
+}
+#guide .gt,
+#guide .gt tbody,
+#guide .gt tr,
+#guide .gt td {
+  display: block;
+  width: 100%;
+}
+#guide .gt tr {
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ln) 55%, transparent);
+}
+#guide .gt tr:last-child {
+  border-bottom: 0;
+}
+#guide .gt td {
+  padding: 2px 0;
+  text-align: center;
+  white-space: normal;
+  unicode-bidi: plaintext;
+  border: 0;
+}
+#guide .gt td:first-child {
+  font-weight: 500;
+}
+#guide .gt td + td {
+  color: var(--mu);
+  font-size: 0.9375rem;
+}
+#guide > .gh {
+  padding-top: 28px;
+}
+#guide .gh .sub {
+  margin: 0 auto 12px;
+  font-size: 1rem;
+}
+#guide .gh .sub.fr {
+  margin-top: -4px;
+  font-size: 0.875rem;
+}

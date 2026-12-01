@@ -1,0 +1,236 @@
+/* Top bar, brand, icon buttons, glass surfaces. */
+
+header:not(.nav) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 11;
+  margin: 0 -16px 16px;
+  padding: 0 16px;
+  height: 52px;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--ln);
+}
+.nav-in {
+  max-width: 1120px;
+  margin: 0 auto;
+  height: 56px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.av {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+.bn span {
+  font-size: 0.8125rem;
+  color: var(--ink2);
+}
+.ic {
+  width: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+}
+.ic svg {
+  width: 18px;
+  height: 18px;
+}
+#theme-toggle[data-m="dark"] .moon,
+#theme-toggle[data-m="light"] .sun {
+  display: none;
+}
+.theming .ic svg {
+  animation: swap 0.25s var(--ease);
+}
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 var(--r3) var(--r3);
+}
+.gs-f {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.tb {
+  border-radius: var(--r3) var(--r3) 0 0;
+  position: relative;
+}
+.nav.gs,
+.tb.gs,
+.sf.gs,
+.sf-gl.gs {
+  background: light-dark(hsl(0 0% 100%/0.1), hsl(0 0% 0%/0.1));
+  box-shadow:
+    inset 0 1px 0 0 light-dark(hsl(0 0% 100%/0.85), hsl(0 0% 100%/0.16)),
+    0 0 2px 1px
+      light-dark(
+        color-mix(in oklch, black, transparent 88%),
+        color-mix(in oklch, white, transparent 82%)
+      )
+      inset;
+}
+.nav.gs--svg,
+.tb.gs--svg,
+.sf.gs--svg,
+.sf-gl.gs--svg {
+  -webkit-backdrop-filter: var(--gf) blur(3px) saturate(1.3);
+  backdrop-filter: var(--gf) blur(3px) saturate(1.3);
+}
+.nav.gs--fb,
+.tb.gs--fb,
+.sf.gs--fb,
+.sf-gl.gs--fb {
+  background: light-dark(hsl(0 0% 100%/0.12), hsl(0 0% 100%/0.04));
+  -webkit-backdrop-filter: blur(12px) saturate(1.4) brightness(1.04);
+  backdrop-filter: blur(12px) saturate(1.4) brightness(1.04);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .gs {
+    background: var(--bg) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+html[data-fx-glass="off"] .nav.gs,
+html[data-fx-glass="off"] .tb.gs {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+.nav.gs {
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+}
+.nav .ic {
+  border-radius: var(--r2);
+  color: var(--fg);
+}
+
+.gdb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r2);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.16s var(--ease),
+    transform 0.12s var(--ease);
+}
+.gdb svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.gdb:active {
+  transform: scale(0.97);
+}
+@media (max-width: 639px) {
+  .gdb {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .gdb span {
+    display: none;
+  }
+}
+@media (max-width: 440px) {
+  .bn span {
+    display: none;
+  }
+}
+html[data-g] .gdb .gi {
+  display: none;
+}
+html[data-g] .gdb .ib {
+  display: block;
+}
+.gdb .ib {
+  display: none;
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 0;
+  overflow: hidden;
+}
+.bn {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+.bn b {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  white-space: nowrap;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-act {
+  display: flex;
+  gap: 8px;
+  flex: none;
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 480px) {
+  .nav-in {
+    gap: 8px;
+  }
+  .nav-act {
+    gap: 6px;
+  }
+  .nav .ic,
+  .gdb {
+    width: 40px;
+    min-height: 40px;
+  }
+  .av,
+  .brand img {
+    width: 32px;
+    height: 32px;
+  }
+  .bn b {
+    font-size: 0.9375rem;
+  }
+}

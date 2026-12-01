@@ -1,0 +1,44 @@
+/* Small helpers used instead of inline style attributes. */
+.scroll-x {
+  overflow: auto;
+}
+.all-cases {
+  margin-top: 16px;
+}
+pre.ex.ex--spaced {
+  margin-top: 16px;
+}
+.row--spaced {
+  margin-top: 16px;
+}
+.row--spaced-sm {
+  margin-top: 8px;
+}
+.tree-error {
+  padding: 12px;
+  direction: rtl;
+}
+.ev-note {
+  margin-top: 4px;
+}
+.ev-formula {
+  margin: 4px 0;
+}
+.ev input.c.rtl {
+  direction: rtl;
+}
+.ev input.c.answer-input {
+  min-width: 120px;
+}
+svg .node-label {
+  font-weight: 600;
+}
+.fx-foot .fr {
+  display: block;
+  margin-top: 2px;
+  opacity: 0.85;
+}
+#ai-conversation .res,
+#ai-conversation .mu {
+  cursor: default;
+}

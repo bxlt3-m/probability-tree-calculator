@@ -1,0 +1,96 @@
+/* Design tokens: colours, theme variants, easing. */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111;
+    --fg: #f2f2f2;
+    --mu: #9a9a9a;
+    --ln: #343434;
+    --sf: #1c1c1c;
+    color-scheme: dark;
+  }
+}
+:root {
+  --bg: #fff;
+  --fg: #1d1d1f;
+  --mu: #6e6e73;
+  --ln: #e0e0e0;
+  --sf: #f5f5f7;
+  box-sizing: border-box;
+  color-scheme: light;
+  --tbg: #fff;
+  --edge: #c7c7cc;
+  --ac: #0066cc;
+  --tint: #e8f1fb;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000;
+    --sf: #1d1d1f;
+    --tbg: #000;
+    --fg: #f5f5f7;
+    --mu: #98989d;
+    --ln: #38383a;
+    --edge: #48484a;
+    --ac: #2997ff;
+    --tint: #0b2540;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e2a25;
+  --fg: #e6f2ec;
+  --mu: #8fb5a8;
+  --ln: #24574a;
+  --sf: #12302a;
+  color-scheme: dark;
+  --tbg: #10231f;
+  --edge: #9fb0ff;
+  --ac: #9fb0ff;
+  --tint: #3f3b16;
+  --onac: #0e1240;
+  --ink: var(--fg);
+  --ink2: var(--mu);
+  --line: var(--ln);
+  --surface: var(--sf);
+  --fill: var(--ac);
+  --on: var(--onac);
+  --ctl: color-mix(in srgb, var(--fg) 30%, transparent);
+  --chip: color-mix(in srgb, var(--fg) 7%, transparent);
+  --shadow: 0 20px 50px -28px rgba(0, 0, 0, 0.6);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --r1: 8px;
+  --r2: 10px;
+  --r3: 20px;
+  --red: #ff6b5e;
+}
+:root[data-theme="light"] {
+  --bg: #f7f8fc;
+  --sf: #fbfbfe;
+  --tbg: #fbfbfe;
+  --fg: #141a52;
+  --mu: #5a6194;
+  --ln: #c5cbef;
+  --edge: #1b2a9e;
+  --ac: #1b2a9e;
+  --onac: #fff;
+  --tint: #fff3b0;
+  --ink: var(--fg);
+  --ink2: var(--mu);
+  --line: var(--ln);
+  --surface: var(--sf);
+  --fill: var(--ac);
+  --on: var(--onac);
+  --ctl: color-mix(in srgb, var(--fg) 30%, transparent);
+  --chip: color-mix(in srgb, var(--fg) 6%, transparent);
+  --shadow: 0 20px 40px -28px rgba(20, 26, 82, 0.35);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --r1: 8px;
+  --r2: 10px;
+  --r3: 20px;
+  --red: #d4352a;
+  color-scheme: light;
+}
+:root[data-theme="dark"] .sf {
+  --l-ac: #8b94f0;
+}

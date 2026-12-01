@@ -1,0 +1,257 @@
+/* Problem text box and its conversation. */
+
+#ai-conversation:empty {
+  display: none;
+}
+#ai-conversation .res {
+  margin: 0;
+  cursor: default;
+  max-width: 92%;
+  align-self: flex-end;
+}
+#ai-section .ai-s {
+  margin: -6px 0 14px;
+  color: var(--mu);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.ai-box {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  transition:
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+.ai-box:focus-within {
+  border-color: var(--ac);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ac) 18%, transparent);
+}
+.ai-box textarea {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  max-height: 200px;
+  padding: 14px 16px 6px;
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  background: transparent;
+  resize: none;
+  line-height: 1.75;
+  outline: 0;
+  box-shadow: none;
+}
+.ai-box textarea:focus {
+  outline: 0;
+  border: 0;
+}
+.ai-box textarea:read-only {
+  opacity: 0.6;
+}
+.ai-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 10px;
+}
+#ai-section.wait .ai-hint {
+  direction: rtl;
+  color: var(--ac);
+}
+@media (hover: none) {
+  #ai-section:not(.wait) .ai-hint {
+    visibility: hidden;
+  }
+}
+.ai-x {
+  width: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--mu);
+}
+.ai-x svg {
+  width: 18px;
+  height: 18px;
+}
+.ai-go {
+  min-width: 112px;
+  font-weight: 600;
+}
+.ai-bar button:disabled {
+  opacity: 0.4;
+}
+.ai-ex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ai-ex span {
+  color: var(--mu);
+  font-size: 0.8125rem;
+  margin-inline-end: 2px;
+}
+.ai-ex button {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+}
+#ai-conversation {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+#ai-conversation .res.u {
+  align-self: flex-start;
+  background: var(--ac);
+  color: var(--onac);
+  border-radius: 16px 16px 4px 16px;
+  max-width: 88%;
+  padding: 10px 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+#ai-conversation .mu {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--mu);
+  padding: 0 4px;
+}
+#ai-conversation .mu.ans {
+  align-self: stretch;
+  color: var(--fg);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border-inline-start: 3px solid var(--ac);
+  background: color-mix(in srgb, var(--ac) 10%, transparent);
+}
+#ai-conversation .mu.warn {
+  color: var(--red);
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+}
+.ev.cf .cf-t {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+.ev.cf dl {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.ev.cf dl > div {
+  display: grid;
+  gap: 2px;
+}
+.ev.cf dt {
+  font-size: 0.8125rem;
+  color: var(--mu);
+}
+.ev.cf dd {
+  margin: 0;
+  line-height: 1.7;
+}
+.ev.cf input.c,
+.ev.cf button:not([data-option]) {
+  display: none;
+}
+.ev.cf .row {
+  margin-top: 14px !important;
+}
+.ev.cf button[data-option] {
+  flex: 1;
+  min-height: 44px;
+}
+.ai-s .fr {
+  display: block;
+  text-align: right;
+  opacity: 0.85;
+}
+.ai-bar button {
+  white-space: nowrap;
+  flex: none;
+}
+.ai-hint {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--mu);
+  font-size: 0.8125rem;
+  direction: ltr;
+  text-align: end;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#ai-conversation .ev.cf {
+  padding: 16px;
+  border-radius: 14px;
+  animation: cfin 0.28s var(--ease);
+  border-color: var(--ac);
+  background: color-mix(in srgb, var(--ac) 8%, var(--bg));
+}
+.ev.cf dd .evl {
+  display: block;
+  direction: ltr;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 1000px) {
+  #app > #ai-section {
+    grid-column: 1/-1;
+    grid-row: 2;
+    width: 100%;
+    max-width: 860px;
+    justify-self: center;
+  }
+}
+@media (max-width: 520px) {
+  .ai-box {
+    position: relative;
+  }
+  .ai-box textarea {
+    padding-inline: 46px 16px;
+  }
+  .ai-x {
+    position: absolute;
+    top: 6px;
+    left: 4px;
+    width: 38px;
+    height: 38px;
+  }
+  .ai-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 6px 10px 10px;
+  }
+  .ai-bar button {
+    white-space: normal;
+    min-height: 48px;
+    line-height: 1.35;
+    flex: none;
+  }
+  .ai-go {
+    order: 1;
+  }
+  .ai-hint {
+    display: none;
+  }
+  #ai-section.wait .ai-hint {
+    display: block;
+    order: -1;
+    grid-column: 1/-1;
+    text-align: center;
+    white-space: normal;
+  }
+}

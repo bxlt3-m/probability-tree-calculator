@@ -1,0 +1,98 @@
+/* Bag, stages, events and result lines. */
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex: none;
+}
+.sy {
+  width: 64px;
+  text-align: center;
+  direction: ltr;
+}
+.nm {
+  width: 104px;
+}
+.nn {
+  width: 44px;
+  text-align: center;
+}
+.ev input.n {
+  width: 56px;
+  text-align: center;
+  direction: ltr;
+}
+.ev input.c {
+  flex: 1;
+  min-width: 140px;
+  direction: ltr;
+}
+details summary {
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  direction: ltr;
+  font-size: 14px;
+}
+.err {
+  color: #d92d20;
+}
+.res {
+  margin: 4px 0;
+  padding: 10px 14px;
+  background: var(--bg);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.ev {
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 8px;
+  background: var(--bg);
+}
+td,
+th {
+  border-bottom: 1px solid var(--ln);
+  padding: 4px 8px;
+  text-align: left;
+}
+.ev.act {
+  border-color: #ffd93d;
+  background: color-mix(in srgb, #ffd93d 16%, var(--bg));
+}
+.row > * {
+  min-width: 0;
+}
+@media (max-width: 520px) {
+  #bag .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  #bag .row .nm {
+    flex: 1 1 min(130px, 38%);
+    min-width: 0;
+    width: auto;
+  }
+  #bag .row .sy {
+    width: 56px;
+    flex: none;
+  }
+  #bag .row .nn {
+    width: 56px;
+    flex: none;
+  }
+}

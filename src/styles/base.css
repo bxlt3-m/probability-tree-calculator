@@ -1,0 +1,120 @@
+/* Element defaults and form controls. */
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+* {
+  box-sizing: border-box;
+}
+b,
+strong {
+  font-weight: 600;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  padding: 0 14px;
+  min-height: 40px;
+  font-size: 15px;
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 12px 14px;
+  min-height: 88px;
+  line-height: 1.5;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--mu);
+}
+button:hover {
+  border-color: var(--ln);
+}
+button:active {
+  transform: scale(0.97);
+  transition-duration: 0.1s;
+}
+button.pri,
+button.on {
+  background: var(--ac);
+  color: #fff;
+  border-color: var(--ac);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--ac);
+  outline-offset: -1px;
+  border-color: var(--ac);
+}
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    16px/1.6 system-ui,
+    "Segoe UI",
+    Tahoma,
+    Arial,
+    sans-serif;
+  font-family: "Readex Pro", system-ui, "Segoe UI", Tahoma, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0;
+  word-spacing: 0.05em;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+input,
+select,
+textarea {
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  color: var(--fg);
+  border-radius: var(--r2);
+}
+button {
+  cursor: pointer;
+  border-radius: var(--r2);
+  min-width: 40px;
+  padding: 0 16px;
+  color: var(--ac);
+  font-weight: 400;
+  transition:
+    transform 0.2s var(--ease),
+    background-color 0.2s;
+}
+button.pri,
+button.on,
+button.p {
+  background: var(--ac);
+  border-color: var(--ac);
+  color: var(--onac);
+}
+html,
+body {
+  overflow-x: clip;
+}
+select {
+  max-width: 100%;
+  min-width: 0;
+}
+:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 2px;
+}
+@media (max-width: 520px) {
+  #ai-fill {
+    order: 2;
+  }
+}

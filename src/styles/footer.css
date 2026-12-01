@@ -1,0 +1,195 @@
+/* Site footer. */
+
+.sf {
+  --l-bd: color-mix(in srgb, var(--fg) 12%, transparent);
+  --l-mu: color-mix(in srgb, var(--fg) 62%, var(--bg));
+  --l-hv: color-mix(in srgb, var(--fg) 8%, transparent);
+  --l-ac: #5e6ad2;
+  position: relative;
+  z-index: 1;
+  margin-top: 32px;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: var(--r3) var(--r3) 0 0;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  backdrop-filter: blur(12px) saturate(1.3);
+  color: var(--l-mu);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+html[data-fx-glass="off"] .sf {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: color-mix(in srgb, var(--bg) 95%, transparent);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .sf {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--bg);
+  }
+}
+.sf-in {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 16px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+.sf p {
+  margin: 0;
+}
+.sf-meta {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+.sf-meta .fr {
+  display: block;
+  direction: ltr;
+  text-align: end;
+  font-family: "Inter", "Readex Pro", system-ui, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: -0.01em;
+}
+.sf-l {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+.sf-l svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--l-mu);
+}
+.sf-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 7px;
+  height: 22px;
+  border: 1px solid var(--l-bd);
+  border-radius: 6px;
+  font-size: 0.6875rem;
+  color: var(--l-mu);
+  transition:
+    border-color 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+.sf-tag svg {
+  width: 11px;
+  height: 11px;
+}
+.sf a:focus-visible {
+  outline: 2px solid var(--l-ac);
+  outline-offset: 1px;
+}
+
+.sf b {
+  color: var(--fg);
+  font-weight: 500;
+}
+.sf bdi {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: "Inter", "Readex Pro", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+.sf-rt a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--l-bd);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sf-rt a:hover {
+    text-decoration-color: var(--l-ac);
+  }
+}
+.sf-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-inline: -8px;
+}
+.sf-l svg.gs-f {
+  width: 100%;
+  height: 100%;
+}
+.sf-l .sf-gh {
+  width: 18px;
+  height: 18px;
+  color: var(--fg);
+}
+.sf-l .sf-tg {
+  width: 22px;
+  height: 22px;
+  color: #27a7e7;
+}
+.sf-gl .sf-tag svg {
+  width: 11px;
+  height: 11px;
+}
+.sf-gl {
+  position: relative;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sf-gl:hover {
+    z-index: 2;
+    transform: scale(1.04);
+    transition: transform 0.34s cubic-bezier(0.34, 1.5, 0.64, 1);
+  }
+  .sf-gl:not(.sf-gl--secondary):hover {
+    transform: scale(1.07);
+  }
+}
+.sf-gl:active {
+  transform: scale(0.98);
+  transition: transform 0.14s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.sf-hl {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--fg);
+  line-height: 1.7;
+}
+.sf-ask {
+  margin-bottom: 6px !important;
+}
+html[data-fx-motion="off"] .sf * {
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf * {
+    transition: none !important;
+  }
+}
+html[data-view="settings"] .sf {
+  margin-top: auto;
+}
+@media print {
+  .sf-nav {
+    display: none;
+  }
+}
