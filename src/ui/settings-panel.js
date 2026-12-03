@@ -24,6 +24,7 @@ function loadPreferences() {
   try {
     Object.assign(preferences, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
   } catch {
+    // storage blocked or corrupt JSON: keep the defaults
   }
   return preferences;
 }
@@ -52,6 +53,7 @@ export function initSettingsPanel() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
     } catch {
+      // storage blocked: the choice only lasts for this visit
     }
   }
 

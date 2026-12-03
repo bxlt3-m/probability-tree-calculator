@@ -22,8 +22,8 @@ const js = outputFiles[0].text.replaceAll("</script", "<\\/script");
 
 const avatar = fs.readFileSync(path.join(root, "assets/avatar.jpg")).toString("base64");
 const html = read("index.html")
-  .replace("/*@@STYLES@@*/", () => css)
-  .replace("/*@@SCRIPT@@*/", () => js)
+  .replace("", () => css)
+  .replace("", () => js)
   .replace("@@AVATAR@@", `data:image/jpeg;base64,${avatar}`);
 
 fs.mkdirSync(path.join(root, "dist"), { recursive: true });

@@ -8,8 +8,7 @@ export class Spring {
   }
   step(dt) {
     const w = (2 * Math.PI) / this.r;
-    // Never integrate backwards or with zero steps: a negative `dt` (rAF
-    // timestamps can precede performance.now()) used to make this loop forever.
+    // rAF timestamps can be earlier than performance.now(), so dt can be negative.
     const safeDt = Math.max(0, Number.isFinite(dt) ? dt : 0);
     let n = Math.max(1, Math.ceil(safeDt / 0.008));
     const h = safeDt / n;

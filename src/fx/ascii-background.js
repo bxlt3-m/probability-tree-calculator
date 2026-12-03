@@ -8,8 +8,8 @@ export function initAsciiBackground({ getSymbols }) {
     light: ["#9DB8AD", "#2F6B58", "#D4352A"],
   };
   const LV = [" ", "·", ".", ":", "/", "+", "∪", "∩", "1", "2", "3", "5", "8"];
+  const RG = {};
   let AT = {},
-    RG = {},
     gc,
     gx,
     gd,

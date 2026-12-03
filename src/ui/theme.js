@@ -17,6 +17,7 @@ export function initTheme() {
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
+      // storage blocked: the theme only lasts for this visit
     }
     syncIcon();
     dispatchEvent(new Event("themechange"));

@@ -8,7 +8,7 @@ export default [
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: "module",
-      globals: { ...globals.browser, claude: "readonly" },
+      globals: globals.browser,
     },
     rules: {
       eqeqeq: ["error", "always", { null: "ignore" }],
