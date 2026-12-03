@@ -2,12 +2,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { build } from "esbuild";
+import { fontFaceCss } from "./fonts.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 const manifest = JSON.parse(read("src/styles/manifest.json"));
-const css = manifest.map((file) => `\n${read(`src/styles/${file}`)}`).join("\n");
+const css =
+  fontFaceCss() + "\n" + manifest.map((file) => `\n${read(`src/styles/${file}`)}`).join("\n");
 
 const { outputFiles } = await build({
   entryPoints: [path.join(root, "src/main.js")],
