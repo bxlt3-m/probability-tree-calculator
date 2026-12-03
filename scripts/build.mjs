@@ -27,6 +27,6 @@ const html = read("index.html")
   .replace("@@AVATAR@@", `data:image/jpeg;base64,${avatar}`);
 
 fs.mkdirSync(path.join(root, "dist"), { recursive: true });
-const out = path.join(root, "dist/arbre-probabilites.html");
+const out = path.join(root, "dist/index.html");
 fs.writeFileSync(out, html);
 console.log(`built ${path.relative(root, out)} (${(html.length / 1024).toFixed(1)} KB)`);
