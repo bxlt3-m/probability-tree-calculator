@@ -25,7 +25,6 @@ const html = read("index.html")
   .replace("/*@@STYLES@@*/", () => css)
   .replace("/*@@SCRIPT@@*/", () => js)
   .replace("@@AVATAR@@", `data:image/jpeg;base64,${avatar}`);
-  .replace("@@AVATAR@@", `data:image/jpeg;base64,${avatar}`);
 
 fs.mkdirSync(path.join(root, "dist"), { recursive: true });
 const out = path.join(root, "dist/arbre-probabilites.html");
