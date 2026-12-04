@@ -1,4 +1,4 @@
-export const ZERO = [0n, 1n];
+export const ZERO =([0n, 1n]);
 
 export function gcd(a, b) {
   a = a < 0n ? -a : a;

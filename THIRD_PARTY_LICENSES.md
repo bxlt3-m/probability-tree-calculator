@@ -15,3 +15,10 @@ The full license text and copyright notice of each font are in `licenses/fonts/`
 
 The fonts are subsetted by Fontsource (Arabic and Latin ranges only) and converted to
 base64 inside the HTML. They are not renamed or otherwise modified by this project.
+
+## README assets
+
+| Asset | Source | License |
+| ----- | ------ | ------- |
+| Icons in `docs/assets/icons/` | [Lucide](https://lucide.dev) | ISC |
+| Equation images in `docs/assets/math/` | rendered with [MathJax](https://www.mathjax.org) v3 | Apache 2.0 |
