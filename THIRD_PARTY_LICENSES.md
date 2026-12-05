@@ -20,5 +20,5 @@ base64 inside the HTML. They are not renamed or otherwise modified by this proje
 
 | Asset | Source | License |
 | ----- | ------ | ------- |
-| Icons in `docs/assets/icons/` | [Lucide](https://lucide.dev) | ISC |
+| Icons in `docs/assets/icons/` | [Phosphor Icons](https://phosphoricons.com) (duotone set, recoloured) | MIT, text in `licenses/icons/phosphor-icons-MIT.txt` |
 | Equation images in `docs/assets/math/` | rendered with [MathJax](https://www.mathjax.org) v3 | Apache 2.0 |
